@@ -1,0 +1,9 @@
+{
+  "name": "the-little-taco-shop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The Little Taco Shop — Zero-dependency HTML5, CSS3, and Vanilla JavaScript web application",
+  "engines": {
+    "node": "26.x"
+  }
+}
