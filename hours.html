@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Kabir Roy">
+  <meta name="description" content="Live store hours, day/time availability simulator, and kitchen crowd forecast for The Little Taco Shop.">
+  <title>Store Hours &amp; Live Status — The Little Taco Shop</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="The Little Taco Shop Home">
+        <span class="brand-mark" aria-hidden="true">🌮</span>
+        <span class="brand-text">
+          <span class="brand-title">The Little Taco Shop</span>
+          <span class="brand-tag">Kansas City • Est. 2022</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Menu &amp; Order</a></li>
+          <li><a class="nav-link" href="index.html#taco-builder">Taco Builder</a></li>
+          <li><a class="nav-link" href="index.html#about-lts">Our Story</a></li>
+          <li><a class="nav-link is-active" href="hours.html">Store Hours</a></li>
+          <li><a class="nav-link" href="contact.html">Contact &amp; Reserve</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="hours.html" class="status-pill" id="header-status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-pill__text">Checking hours…</span>
+        </a>
+        <button type="button" class="btn btn--icon" data-open-history title="Order History" aria-label="View order history">🧾</button>
+        <button type="button" class="btn btn--icon" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" class="btn btn--primary btn--sm cart-trigger" data-open-cart aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="btn btn--icon nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-eyebrow" style="color:#f4b860;">Open 7 Days a Week</span>
+        <h1>Little Taco Shop Hours</h1>
+        <p>Check live kitchen status, test any day and hour with our interactive simulator, and plan your visit around peak dining hours.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col-split">
+        <!-- Live Clock & Progress -->
+        <article class="panel reveal">
+          <div class="flex-between" style="margin-bottom:0.85rem;">
+            <h2 style="margin:0;">Live Kitchen Status</h2>
+            <span class="badge badge--veg" id="hours-status-badge">CHECKING</span>
+          </div>
+          <p class="mono" id="hours-live-clock" style="font-size:2rem;font-weight:800;margin-bottom:0.35rem;">--:--:--</p>
+          <p id="hours-status-detail" class="text-muted" style="margin-bottom:1rem;">Calculating current schedule…</p>
+
+          <div style="margin-bottom:0.4rem;font-size:0.8rem;font-weight:700;" class="flex-between">
+            <span>Daily Service Window Progress</span>
+            <span class="text-muted">11 AM → Close</span>
+          </div>
+          <div style="height:10px;border-radius:999px;background:var(--bg-surface-alt);overflow:hidden;border:1px solid var(--border-subtle);margin-bottom:1.5rem;">
+            <div id="hours-day-progress" style="height:100%;width:0%;background:linear-gradient(90deg,var(--color-success),var(--color-brand));transition:width 400ms ease;"></div>
+          </div>
+
+          <!-- Interactive Day/Time Simulator -->
+          <div style="padding-top:1.25rem;border-top:1px solid var(--border-subtle);">
+            <h3>Check Any Day &amp; Time</h3>
+            <p class="text-muted" style="font-size:0.88rem;">Planning a Friday late-night taco run? Test any day and hour below:</p>
+            <div class="form-row-2" style="margin-bottom:0.9rem;">
+              <div class="field">
+                <label for="sim-day" class="field-label">Day of Week</label>
+                <select id="sim-day" class="select">
+                  <option value="0">Sunday</option>
+                  <option value="1">Monday</option>
+                  <option value="2">Tuesday</option>
+                  <option value="3">Wednesday</option>
+                  <option value="4">Thursday</option>
+                  <option value="5">Friday</option>
+                  <option value="6">Saturday</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sim-time" class="field-label">Time</label>
+                <input type="time" id="sim-time" class="input" value="19:30">
+              </div>
+            </div>
+            <p id="sim-output" class="panel" style="padding:0.85rem;background:var(--bg-body);margin:0;font-size:0.9rem;"></p>
+          </div>
+        </article>
+
+        <figure class="panel reveal" style="padding:1rem;">
+          <img src="assets/images/tacos_tray_400x267.png" width="400" height="267" alt="A tray of freshly made tacos at The Little Taco Shop" style="width:100%;border-radius:var(--radius-md);margin-bottom:0.85rem;">
+          <figcaption class="flex-between" style="font-size:0.9rem;color:var(--text-secondary);">
+            <span>A Tray of Tasty Tacos — Fresh Until Close</span>
+            <a href="index.html#menu" class="btn btn--primary btn--sm">Order Now</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Full Weekly Schedule Table -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Weekly Calendar</span>
+            <h2>7-Day Operating Schedule</h2>
+            <p class="section-subtitle">Today's row is highlighted automatically using your browser clock.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal" style="margin-bottom:2.5rem;">
+          <table class="data-table">
+            <caption>The Little Taco Shop — Weekly Hours</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Open – Close</th>
+                <th scope="col">Daily Kitchen Feature</th>
+                <th scope="col">Service Mode</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Hourly Crowd Forecast Chart -->
+        <article class="panel reveal">
+          <div class="flex-between" style="margin-bottom:0.75rem;flex-wrap:wrap;">
+            <div>
+              <h3 style="margin-bottom:0.2rem;">Typical Dining Room Crowd by Hour</h3>
+              <p class="text-muted" style="font-size:0.86rem;margin:0;">Current hour highlights in emerald green when we are open.</p>
+            </div>
+            <span class="badge badge--gf">Peak: 6 PM – 8 PM</span>
+          </div>
+          <div class="crowd-chart" id="crowd-chart" role="img" aria-label="Hourly crowd bar chart from 11 AM to 10 PM"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border-top:0;">
+        <span>Copyright &copy; <span id="footer-year">2026</span> The Little Taco Shop • <a href="index.html">Back to Menu</a></span>
+        <a href="contact.html">Need Catering or Group Seating? →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Drawers & Modals -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 style="margin:0;font-size:1.3rem;">Your Taco Bag</h2>
+      <div style="display:flex;gap:0.4rem;">
+        <button type="button" class="btn btn--secondary btn--sm" id="clear-cart-btn">Clear</button>
+        <button type="button" class="btn btn--icon" id="close-cart-btn" aria-label="Close bag">✕</button>
+      </div>
+    </div>
+    <div class="cart-drawer__body" id="cart-items"></div>
+    <div class="cart-drawer__footer">
+      <form id="promo-form" style="display:flex;gap:0.45rem;margin-bottom:0.75rem;">
+        <label for="promo-input" class="sr-only">Promo code</label>
+        <input type="text" id="promo-input" class="input" placeholder="Promo: TACO10, LTS20, FREESALSA" style="padding:0.48rem 0.75rem;font-size:0.84rem;">
+        <button type="submit" class="btn btn--secondary btn--sm">Apply</button>
+      </form>
+      <div class="flex-between" style="margin-bottom:0.65rem;">
+        <label for="tip-select" style="font-size:0.84rem;font-weight:700;">Kitchen Tip</label>
+        <select id="tip-select" class="select" style="width:auto;padding:0.35rem 0.65rem;font-size:0.84rem;">
+          <option value="0">0%</option>
+          <option value="10">10%</option>
+          <option value="15">15%</option>
+          <option value="20">20%</option>
+        </select>
+      </div>
+      <div id="cart-summary" style="margin-bottom:0.9rem;"></div>
+      <button type="button" class="btn btn--primary btn--full" id="open-checkout-btn">Proceed to Simulated Checkout</button>
+    </div>
+  </aside>
+
+  <dialog class="lts-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="dialog-head">
+      <h3 id="checkout-title" style="margin:0;">Pickup Order Checkout</h3>
+      <button type="button" class="btn btn--icon" data-close-dialog aria-label="Close checkout">✕</button>
+    </div>
+    <div class="dialog-body">
+      <form id="checkout-form" class="form-grid">
+        <div class="field">
+          <label for="checkout-name" class="field-label">Pickup Name</label>
+          <input type="text" id="checkout-name" class="input" required placeholder="Who is picking up?">
+        </div>
+        <div class="field">
+          <label for="checkout-time" class="field-label">Pickup Window</label>
+          <select id="checkout-time" class="select">
+            <option value="ASAP (15–20 mins)">ASAP (15–20 mins)</option>
+            <option value="In 30 minutes">In 30 minutes</option>
+            <option value="In 45 minutes">In 45 minutes</option>
+            <option value="In 1 hour">In 1 hour</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="checkout-note" class="field-label">Kitchen Notes (Optional)</label>
+          <textarea id="checkout-note" class="textarea" rows="2" placeholder="Extra lime, salsa on the side…"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Place Pickup Order</button>
+      </form>
+      <div id="checkout-result" hidden></div>
+    </div>
+  </dialog>
+
+  <dialog class="lts-dialog" id="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-head">
+      <h3 id="history-title" style="margin:0;">Recent Pickup Orders</h3>
+      <button type="button" class="btn btn--icon" data-close-dialog aria-label="Close order history">✕</button>
+    </div>
+    <div class="dialog-body" id="history-list"></div>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/hours.js"></script>
+</body>
+</html>

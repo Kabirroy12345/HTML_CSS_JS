@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Kabir Roy">
+  <meta name="description" content="Contact The Little Taco Shop, reserve a table, or request event catering with live form validation and auto-saved drafts.">
+  <title>Contact &amp; Reservations — The Little Taco Shop</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="The Little Taco Shop Home">
+        <span class="brand-mark" aria-hidden="true">🌮</span>
+        <span class="brand-text">
+          <span class="brand-title">The Little Taco Shop</span>
+          <span class="brand-tag">Kansas City • Est. 2022</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Menu &amp; Order</a></li>
+          <li><a class="nav-link" href="index.html#taco-builder">Taco Builder</a></li>
+          <li><a class="nav-link" href="index.html#about-lts">Our Story</a></li>
+          <li><a class="nav-link" href="hours.html">Store Hours</a></li>
+          <li><a class="nav-link is-active" href="contact.html">Contact &amp; Reserve</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="hours.html" class="status-pill" id="header-status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-pill__text">Checking hours…</span>
+        </a>
+        <button type="button" class="btn btn--icon" data-open-history title="Order History" aria-label="View order history">🧾</button>
+        <button type="button" class="btn btn--icon" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" class="btn btn--primary btn--sm cart-trigger" data-open-cart aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="btn btn--icon nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-eyebrow" style="color:#f4b860;">Reach Our Kitchen</span>
+        <h1>Contact &amp; Table Reservations</h1>
+        <p>Send a message, reserve a patio table, or request taco-bar catering. Drafts auto-save in your browser as you type.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col-split">
+        <!-- Interactive Form with Live Validation & Draft Persistence -->
+        <article class="panel reveal">
+          <div class="chip-group" style="margin-bottom:1.25rem;" role="group" aria-label="Inquiry mode">
+            <button type="button" class="chip is-active" aria-pressed="true" data-contact-mode="message">💬 General Message</button>
+            <button type="button" class="chip" aria-pressed="false" data-contact-mode="reservation">🪑 Table Reservation</button>
+            <button type="button" class="chip" aria-pressed="false" data-contact-mode="catering">🎉 Event Catering</button>
+          </div>
+
+          <form id="contact-form" class="form-grid" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-name" class="field-label">Full Name</label>
+                <input type="text" id="contact-name" class="input" required placeholder="Your name">
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="contact-email" class="field-label">Email Address</label>
+                <input type="email" id="contact-email" class="input" required placeholder="you@example.com">
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-phone" class="field-label">Phone (Optional)</label>
+                <input type="tel" id="contact-phone" class="input" placeholder="(555) 555-0199">
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="contact-topic" class="field-label">Topic</label>
+                <select id="contact-topic" class="select">
+                  <option value="Feedback & Compliments">Feedback &amp; Compliments</option>
+                  <option value="Dietary & Allergen Question">Dietary &amp; Allergen Question</option>
+                  <option value="Private Party / Catering">Private Party / Catering</option>
+                  <option value="Order Support">Order Support</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="reservation-fields" class="form-row-2" hidden>
+              <div class="field">
+                <label for="res-date" class="field-label">Reservation Date</label>
+                <input type="date" id="res-date" class="input">
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="res-guests" class="field-label">Party Size (1–20)</label>
+                <input type="number" id="res-guests" class="input" min="1" max="20" value="4">
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-message" class="field-label">
+                <span>Your Message</span>
+                <span class="text-muted mono" id="message-char-count" style="font-size:0.78rem;">0 / 500</span>
+              </label>
+              <textarea id="contact-message" class="textarea" rows="4" maxlength="500" required placeholder="Tell us how we can make your taco visit unforgettable…"></textarea>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <button type="submit" class="btn btn--primary" id="contact-submit-btn">Send Message</button>
+              <button type="reset" class="btn btn--secondary" id="contact-reset-btn">Reset Form</button>
+            </div>
+          </form>
+        </article>
+
+        <!-- Location Details + Saved Activity Log -->
+        <aside style="display:grid;gap:1.5rem;">
+          <figure class="panel reveal" style="padding:1rem;">
+            <img src="assets/images/tacos_close_up_400x260.png" width="400" height="260" alt="Close-up of fresh Little Taco Shop tacos" style="width:100%;border-radius:var(--radius-md);margin-bottom:0.85rem;">
+            <figcaption style="font-weight:700;margin-bottom:0.5rem;">Our Location</figcaption>
+            <address style="font-style:normal;color:var(--text-secondary);font-size:0.92rem;line-height:1.7;">
+              555 Taco Temptation Lane, Suite 100<br>
+              Kansas City, MO 64105<br>
+              Phone: <a href="tel:+15555555555">555-555-5555</a>
+            </address>
+          </figure>
+
+          <article class="panel reveal">
+            <h3 style="margin-bottom:0.6rem;">Saved Inquiries &amp; Reservations</h3>
+            <p class="text-muted" style="font-size:0.84rem;">Entries submitted here persist locally in your browser.</p>
+            <div id="submissions-log"></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border-top:0;">
+        <span>Copyright &copy; <span id="footer-year">2026</span> The Little Taco Shop • <a href="index.html">Back to Menu</a></span>
+        <a href="hours.html">Check Store Hours →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Drawers & Modals -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 style="margin:0;font-size:1.3rem;">Your Taco Bag</h2>
+      <div style="display:flex;gap:0.4rem;">
+        <button type="button" class="btn btn--secondary btn--sm" id="clear-cart-btn">Clear</button>
+        <button type="button" class="btn btn--icon" id="close-cart-btn" aria-label="Close bag">✕</button>
+      </div>
+    </div>
+    <div class="cart-drawer__body" id="cart-items"></div>
+    <div class="cart-drawer__footer">
+      <form id="promo-form" style="display:flex;gap:0.45rem;margin-bottom:0.75rem;">
+        <label for="promo-input" class="sr-only">Promo code</label>
+        <input type="text" id="promo-input" class="input" placeholder="Promo: TACO10, LTS20, FREESALSA" style="padding:0.48rem 0.75rem;font-size:0.84rem;">
+        <button type="submit" class="btn btn--secondary btn--sm">Apply</button>
+      </form>
+      <div class="flex-between" style="margin-bottom:0.65rem;">
+        <label for="tip-select" style="font-size:0.84rem;font-weight:700;">Kitchen Tip</label>
+        <select id="tip-select" class="select" style="width:auto;padding:0.35rem 0.65rem;font-size:0.84rem;">
+          <option value="0">0%</option>
+          <option value="10">10%</option>
+          <option value="15">15%</option>
+          <option value="20">20%</option>
+        </select>
+      </div>
+      <div id="cart-summary" style="margin-bottom:0.9rem;"></div>
+      <button type="button" class="btn btn--primary btn--full" id="open-checkout-btn">Proceed to Simulated Checkout</button>
+    </div>
+  </aside>
+
+  <dialog class="lts-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="dialog-head">
+      <h3 id="checkout-title" style="margin:0;">Pickup Order Checkout</h3>
+      <button type="button" class="btn btn--icon" data-close-dialog aria-label="Close checkout">✕</button>
+    </div>
+    <div class="dialog-body">
+      <form id="checkout-form" class="form-grid">
+        <div class="field">
+          <label for="checkout-name" class="field-label">Pickup Name</label>
+          <input type="text" id="checkout-name" class="input" required placeholder="Who is picking up?">
+        </div>
+        <div class="field">
+          <label for="checkout-time" class="field-label">Pickup Window</label>
+          <select id="checkout-time" class="select">
+            <option value="ASAP (15–20 mins)">ASAP (15–20 mins)</option>
+            <option value="In 30 minutes">In 30 minutes</option>
+            <option value="In 45 minutes">In 45 minutes</option>
+            <option value="In 1 hour">In 1 hour</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="checkout-note" class="field-label">Kitchen Notes (Optional)</label>
+          <textarea id="checkout-note" class="textarea" rows="2" placeholder="Extra lime, salsa on the side…"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Place Pickup Order</button>
+      </form>
+      <div id="checkout-result" hidden></div>
+    </div>
+  </dialog>
+
+  <dialog class="lts-dialog" id="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-head">
+      <h3 id="history-title" style="margin:0;">Recent Pickup Orders</h3>
+      <button type="button" class="btn btn--icon" data-close-dialog aria-label="Close order history">✕</button>
+    </div>
+    <div class="dialog-body" id="history-list"></div>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/contact.js"></script>
+</body>
+</html>

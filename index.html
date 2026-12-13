@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Kabir Roy">
+  <meta name="description" content="The Little Taco Shop — Artisan Taqueria with interactive menu filtering, live SVG custom taco builder, persistent shopping bag, and real-time store hours.">
+  <meta property="og:title" content="The Little Taco Shop | Artisan Tacos &amp; Custom Taco Builder">
+  <meta property="og:description" content="Explore signature tacos, craft custom tacos with live nutrition &amp; pricing, and order online.">
+  <title>The Little Taco Shop — Artisan Taqueria &amp; Interactive Menu</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="The Little Taco Shop Home">
+        <span class="brand-mark" aria-hidden="true">🌮</span>
+        <span class="brand-text">
+          <span class="brand-title">The Little Taco Shop</span>
+          <span class="brand-tag">Kansas City • Est. 2022</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="index.html">Menu &amp; Order</a></li>
+          <li><a class="nav-link" href="#taco-builder">Taco Builder</a></li>
+          <li><a class="nav-link" href="#about-lts">Our Story</a></li>
+          <li><a class="nav-link" href="hours.html">Store Hours</a></li>
+          <li><a class="nav-link" href="contact.html">Contact &amp; Reserve</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="hours.html" class="status-pill" id="header-status-pill" aria-live="polite" title="View detailed store hours">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-pill__text">Checking hours…</span>
+        </a>
+
+        <button type="button" class="btn btn--icon" id="history-open-btn" data-open-history title="Order History" aria-label="View order history">
+          🧾
+        </button>
+
+        <button type="button" class="btn btn--icon" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          🌙
+        </button>
+
+        <button type="button" class="btn btn--primary btn--sm cart-trigger" data-open-cart aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+
+        <button type="button" class="btn btn--icon nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="section-eyebrow" style="color:#f4b860;">
+            🔥 Hand-Pressed Daily • Kansas City, MO
+          </span>
+          <h1>Small-batch tacos, bold salsas, built your way.</h1>
+          <p class="hero-lead">
+            Welcome to <abbr title="Little Taco Shop">LTS</abbr>. Explore our signature crunchy &amp; soft tacos, craft your own custom build with live nutrition tracking, and check out with real-time bag &amp; promo calculations.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn--primary">Explore Interactive Menu</a>
+            <a href="#taco-builder" class="btn btn--ghost-light">Launch Taco Builder</a>
+            <a href="hours.html" class="btn btn--ghost-light">Live Hours</a>
+          </div>
+          <div class="hero-metrics" aria-label="Shop highlights">
+            <div>
+              <span class="metric-value">12+</span>
+              <span class="metric-label">Signature Tacos &amp; Sides</span>
+            </div>
+            <div>
+              <span class="metric-value">3</span>
+              <span class="metric-label">House-Roasted Salsas</span>
+            </div>
+            <div>
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Fresh Corn Nixtamal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-card">
+            <img src="assets/images/tacos_and_drink_400x267.png" width="400" height="267" alt="Freshly plated tacos paired with a chilled house drink">
+            <figcaption>
+              <span>Tacos &amp; Cinnamon Horchata Pairing</span>
+              <span class="badge badge--brand">Use code TACO10</span>
+            </figcaption>
+          </figure>
+          <div class="hero-floating-badge">
+            <span style="font-size:1.4rem;" aria-hidden="true">⚡</span>
+            <div>
+              <strong>Ready in ~15 mins</strong>
+              <div class="text-muted" style="font-size:0.75rem;">Promo codes: TACO10 • LTS20 • FREESALSA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Interactive Menu</span>
+            <h2>Crafted Fresh to Order</h2>
+            <p class="section-subtitle">
+              Filter by category or dietary preference, pick single/duo/trio packs, inspect allergen details, or save your favorites.
+            </p>
+          </div>
+          <span class="text-muted mono" id="menu-result-count" style="font-size:0.84rem;" aria-live="polite">
+            Loading menu…
+          </span>
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="toolbar reveal" role="region" aria-label="Menu filters and search">
+          <div class="toolbar-top">
+            <div class="chip-group" role="tablist" aria-label="Menu categories">
+              <button type="button" class="chip is-active" role="tab" aria-selected="true" data-cat-filter="all">All Items</button>
+              <button type="button" class="chip" role="tab" aria-selected="false" data-cat-filter="crunchy">Crunchy Tacos</button>
+              <button type="button" class="chip" role="tab" aria-selected="false" data-cat-filter="soft">Soft Tacos</button>
+              <button type="button" class="chip" role="tab" aria-selected="false" data-cat-filter="specials">Chef Specials</button>
+              <button type="button" class="chip" role="tab" aria-selected="false" data-cat-filter="sides">Sides &amp; Drinks</button>
+            </div>
+
+            <div style="display:flex;gap:0.65rem;flex:1 1 320px;max-width:460px;">
+              <div class="search-box">
+                <span class="search-box__icon" aria-hidden="true">🔎</span>
+                <label for="menu-search" class="sr-only">Search menu items</label>
+                <input type="search" id="menu-search" class="input" placeholder="Search tacos, salsa, birria…">
+              </div>
+              <label for="menu-sort" class="sr-only">Sort menu items</label>
+              <select id="menu-sort" class="select" style="width:auto;min-width:155px;">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low → High</option>
+                <option value="price-desc">Price: High → Low</option>
+                <option value="calories">Lowest Calories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="chip-group" aria-label="Dietary filters">
+              <button type="button" class="chip" aria-pressed="false" data-diet-filter="veg">🌿 Vegetarian</button>
+              <button type="button" class="chip" aria-pressed="false" data-diet-filter="gf">🌾 Gluten-Free</button>
+              <button type="button" class="chip" aria-pressed="false" data-diet-filter="spicy">🌶️ Spicy</button>
+              <button type="button" class="chip" aria-pressed="false" data-diet-filter="favorites">♥ Favorites</button>
+            </div>
+            <span class="text-muted" style="font-size:0.8rem;">
+              Tip: Click 1pc / 2pc / 3pc on any card for bundle savings.
+            </span>
+          </div>
+        </div>
+
+        <!-- Dynamic Menu Grid -->
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+
+        <!-- HTML <template> for Menu Cards -->
+        <template id="menu-card-template">
+          <article class="card">
+            <div class="menu-card__media">
+              <img data-img src="" alt="" loading="lazy">
+              <div class="menu-card__badges" data-badges></div>
+              <button type="button" class="fav-btn" data-fav-btn aria-label="Save to favorites" aria-pressed="false">♡</button>
+            </div>
+            <div class="menu-card__body">
+              <div class="menu-card__top">
+                <h3 class="menu-card__title" data-title></h3>
+                <span class="menu-card__price" data-price></span>
+              </div>
+              <p class="menu-card__desc" data-desc></p>
+              <div class="menu-card__meta" data-meta></div>
+              <div class="tier-picker" role="group" aria-label="Select pack size">
+                <button type="button" class="tier-btn is-active" data-tier="1">1 pc</button>
+                <button type="button" class="tier-btn" data-tier="2">2 pcs</button>
+                <button type="button" class="tier-btn" data-tier="3">3 pcs</button>
+              </div>
+              <div class="menu-card__actions">
+                <button type="button" class="btn btn--primary btn--sm" style="flex:1;" data-add-btn>Add to Bag</button>
+                <button type="button" class="btn btn--secondary btn--sm" data-details-btn>Details</button>
+              </div>
+            </div>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <!-- Custom Taco Builder Section -->
+    <section class="section section--alt" id="taco-builder">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Interactive Configurator</span>
+            <h2>Build Your Custom Taco</h2>
+            <p class="section-subtitle">
+              Select your tortilla, protein, house salsa, and toppings. Watch the live SVG taco stack, calorie count, and price update in real time.
+            </p>
+          </div>
+          <button type="button" class="btn btn--secondary" id="builder-random-btn">🎲 Surprise Me</button>
+        </div>
+
+        <div class="builder-layout">
+          <!-- Configurator Steps -->
+          <div class="panel reveal">
+            <div class="builder-step">
+              <div class="builder-step__title">
+                <h3>1. Choose Your Tortilla</h3>
+                <span class="badge">Required</span>
+              </div>
+              <div class="option-grid" id="builder-tortillas"></div>
+            </div>
+
+            <div class="builder-step">
+              <div class="builder-step__title">
+                <h3>2. Pick Your Protein</h3>
+                <span class="badge">Required</span>
+              </div>
+              <div class="option-grid" id="builder-proteins"></div>
+            </div>
+
+            <div class="builder-step">
+              <div class="builder-step__title">
+                <h3>3. House Salsa</h3>
+                <span class="badge">Required</span>
+              </div>
+              <div class="option-grid" id="builder-salsas"></div>
+            </div>
+
+            <div class="builder-step">
+              <div class="builder-step__title">
+                <h3>4. Fresh Toppings</h3>
+                <span class="text-muted" style="font-size:0.82rem;">Multi-select</span>
+              </div>
+              <div class="option-grid" id="builder-toppings"></div>
+            </div>
+          </div>
+
+          <!-- Sticky Live Preview & Saved Creations -->
+          <aside class="builder-preview-sticky reveal">
+            <div class="panel">
+              <div class="taco-stage" id="builder-svg-stage"></div>
+
+              <div class="field" style="margin-bottom:1rem;">
+                <label for="builder-custom-name" class="field-label">Name Your Creation (Optional)</label>
+                <input type="text" id="builder-custom-name" class="input" maxlength="36" placeholder="e.g., Kabir's Midnight Birria">
+              </div>
+
+              <ul class="summary-list" id="builder-summary-list"></ul>
+
+              <div class="flex-between" style="padding-block:0.75rem;border-top:1px solid var(--border-subtle);margin-bottom:0.85rem;">
+                <div>
+                  <div class="text-muted" style="font-size:0.78rem;">Estimated Nutrition</div>
+                  <strong class="mono" id="builder-total-cal">0 kcal</strong>
+                </div>
+                <div style="text-align:right;">
+                  <div class="text-muted" style="font-size:0.78rem;">Taco Price</div>
+                  <strong class="mono" id="builder-total-price" style="font-size:1.35rem;color:var(--color-brand);">$0.00</strong>
+                </div>
+              </div>
+
+              <div style="display:grid;gap:0.55rem;margin-bottom:1.15rem;">
+                <button type="button" class="btn btn--primary btn--full" id="builder-add-btn">Add Custom Taco to Bag</button>
+                <button type="button" class="btn btn--secondary btn--full" id="builder-save-btn">💾 Save to My Creations</button>
+              </div>
+
+              <div>
+                <h4 style="font-size:0.9rem;margin-bottom:0.5rem;">My Saved Creations</h4>
+                <div id="saved-creations-list"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classic Pricing & Nutrition Comparison Table -->
+    <section class="section" id="price-matrix">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Quick Reference</span>
+            <h2>Classic Menu &amp; Pricing Matrix</h2>
+            <p class="section-subtitle">
+              Honoring our original <abbr title="Little Taco Shop">LTS</abbr> menu table—now interactive with category filtering and one-click bag additions.
+            </p>
+          </div>
+          <div>
+            <label for="classic-table-filter" class="sr-only">Filter price matrix by category</label>
+            <select id="classic-table-filter" class="select">
+              <option value="all">All Categories</option>
+              <option value="crunchy">Crunchy Tacos</option>
+              <option value="soft">Soft Tacos</option>
+              <option value="specials">Chef Specials</option>
+              <option value="sides">Sides &amp; Drinks</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <caption>Our Tacos, Sides &amp; Pack Pricing</caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Category</th>
+                <th scope="col">1 pc</th>
+                <th scope="col">2 pcs</th>
+                <th scope="col">3 pcs</th>
+                <th scope="col">Cal / pc</th>
+                <th scope="col">Quick Order</th>
+              </tr>
+            </thead>
+            <tbody id="classic-table-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="7">Chips &amp; Roasted Salsa Trio starts at $2.00 • Free extra lime wedges with every order</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- About LTS & Taco Trivia -->
+    <section class="section section--alt" id="about-lts">
+      <div class="container two-col-split">
+        <article class="reveal">
+          <span class="section-eyebrow">Our Heritage</span>
+          <h2>About <abbr title="Little Taco Shop">LTS</abbr></h2>
+          <p>
+            <abbr title="Little Taco Shop">LTS</abbr> was founded in 2022 out of a deep <strong>love of authentic street tacos</strong>. Every morning at 7:00 AM, our kitchen stone-grinds fresh nixtamal masa, simmers smoky guajillo broth, and roasts heirloom tomatillos over open flame.
+          </p>
+          <p>
+            Whether you drop by our Kansas City counter for a late-night Friday platter or craft a custom plant-forward taco online, we believe every bite should be vibrant, crisp, and unforgettable.
+          </p>
+
+          <aside aria-label="Taco history trivia">
+            <h3 style="margin-top:1.5rem;">Taco Trivia &amp; Kitchen FAQs</h3>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>When did tacos first appear in the United States?</summary>
+                <p>
+                  <em>Tacos first appeared in the United States in the early 1900s, when Mexican migrants moved to Los Angeles and introduced street-cart specialties. The earliest U.S. newspaper mention dates back to 1905.</em>
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>Which menu items are 100% Gluten-Free?</summary>
+                <p>
+                  All crunchy white corn shells, Oaxacan blue corn tortillas, Crispy Black Bean &amp; Corn, Chicken Tinga, Al Pastor Trompo, and our Esquites Street Corn are prepared gluten-free.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>What promo codes can I test in the shopping bag?</summary>
+                <p>
+                  Try <code class="mono">TACO10</code> (10% off), <code class="mono">LTS20</code> (20% off orders $15+), or <code class="mono">FREESALSA</code> ($2.00 off orders $6+) directly inside the Bag drawer.
+                </p>
+              </details>
+            </div>
+          </aside>
+        </article>
+
+        <figure class="panel reveal" style="padding:1rem;">
+          <img src="assets/images/tacos_tray_400x267.png" width="400" height="267" alt="A tray of freshly prepared tacos with lime and cilantro" style="width:100%;border-radius:var(--radius-md);margin-bottom:0.85rem;">
+          <figcaption class="flex-between" style="font-size:0.9rem;color:var(--text-secondary);">
+            <span>A Tray of Tasty Tacos — Prepared Fresh Daily</span>
+            <a href="hours.html" class="btn btn--secondary btn--sm">See Hours →</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Community Reviews Section -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Guest Love</span>
+            <h2>What Our Regulars Say</h2>
+            <p class="section-subtitle">Read verified local tasting notes or post your own review (saved locally in your browser).</p>
+          </div>
+        </div>
+
+        <div class="three-col-grid reveal" id="reviews-grid" style="margin-bottom:2rem;"></div>
+
+        <form id="review-form" class="panel reveal" aria-label="Leave a restaurant review">
+          <h3>Share Your Taco Experience</h3>
+          <div class="form-row-2" style="margin-bottom:0.85rem;">
+            <div class="field">
+              <label for="rev-author" class="field-label">Your Name</label>
+              <input type="text" id="rev-author" class="input" required placeholder="e.g., Alex Rivera">
+            </div>
+            <div class="field">
+              <label for="rev-item" class="field-label">Favorite Item</label>
+              <select id="rev-item" class="select">
+                <option value="Quesa-Birria Consomé">Quesa-Birria Consomé</option>
+                <option value="Classic Crunchy Beef">Classic Crunchy Beef</option>
+                <option value="Slow-Braised Carnitas">Slow-Braised Carnitas</option>
+                <option value="Al Pastor Trompo">Al Pastor Trompo</option>
+                <option value="Custom Taco Build">Custom Taco Build</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2" style="margin-bottom:0.85rem;">
+            <div class="field">
+              <label for="rev-rating" class="field-label">Rating</label>
+              <select id="rev-rating" class="select">
+                <option value="5">★★★★★ (5/5)</option>
+                <option value="4">★★★★☆ (4/5)</option>
+                <option value="3">★★★☆☆ (3/5)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rev-comment" class="field-label">Your Review</label>
+              <input type="text" id="rev-comment" class="input" required placeholder="Tell us what you loved…">
+            </div>
+          </div>
+          <button type="submit" class="btn btn--primary">Publish Review</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:0.75rem;">
+            <span class="brand-mark" aria-hidden="true">🌮</span>
+            <span class="brand-text">
+              <span class="brand-title">The Little Taco Shop</span>
+              <span class="brand-tag">HTML5 • CSS3 • Vanilla JS</span>
+            </span>
+          </div>
+          <p class="text-muted" style="font-size:0.88rem;max-width:34ch;">
+            Artisan street tacos &amp; interactive online ordering crafted without external frameworks.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#menu">Interactive Menu</a></li>
+            <li><a href="#taco-builder">Custom Taco Builder</a></li>
+            <li><a href="#price-matrix">Pricing Matrix</a></li>
+            <li><a href="#about-lts">Our Story &amp; FAQs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Visit &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="hours.html">Store Hours &amp; Simulator</a></li>
+            <li><a href="contact.html">Reserve a Table</a></li>
+            <li><a href="contact.html">Catering Inquiries</a></li>
+            <li><a href="#top">Back To Top ↑</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Location</h4>
+          <address style="font-style:normal;font-size:0.88rem;color:var(--text-secondary);line-height:1.7;">
+            555 Taco Temptation Lane, Suite 100<br>
+            Kansas City, MO 64105<br>
+            <a href="tel:+15555555555">(555) 555-5555</a>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright &copy; <span id="footer-year">2026</span> The Little Taco Shop • Built by Kabir Roy</span>
+        <span>Zero-dependency Web Standards App</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 style="margin:0;font-size:1.3rem;">Your Taco Bag</h2>
+      <div style="display:flex;gap:0.4rem;">
+        <button type="button" class="btn btn--secondary btn--sm" id="clear-cart-btn">Clear</button>
+        <button type="button" class="btn btn--icon" id="close-cart-btn" aria-label="Close bag">✕</button>
+      </div>
+    </div>
+
+    <div class="cart-drawer__body" id="cart-items"></div>
+
+    <div class="cart-drawer__footer">
+      <form id="promo-form" style="display:flex;gap:0.45rem;margin-bottom:0.75rem;">
+        <label for="promo-input" class="sr-only">Promo code</label>
+        <input type="text" id="promo-input" class="input" placeholder="Promo: TACO10, LTS20, FREESALSA" style="padding:0.48rem 0.75rem;font-size:0.84rem;">
+        <button type="submit" class="btn btn--secondary btn--sm">Apply</button>
+      </form>
+
+      <div class="flex-between" style="margin-bottom:0.65rem;">
+        <label for="tip-select" style="font-size:0.84rem;font-weight:700;">Kitchen Tip</label>
+        <select id="tip-select" class="select" style="width:auto;padding:0.35rem 0.65rem;font-size:0.84rem;">
+          <option value="0">0%</option>
+          <option value="10">10%</option>
+          <option value="15">15%</option>
+          <option value="20">20%</option>
+        </select>
+      </div>
+
+      <div id="cart-summary" style="margin-bottom:0.9rem;"></div>
+      <button type="button" class="btn btn--primary btn--full" id="open-checkout-btn">Proceed to Simulated Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Item Details Dialog -->
+  <dialog class="lts-dialog" id="item-dialog" aria-labelledby="item-dialog-title">
+    <div class="dialog-head">
+      <h3 id="item-dialog-title" style="margin:0;">Item Details</h3>
+      <button type="button" class="btn btn--icon" data-close-dialog aria-label="Close details">✕</button>
+    </div>
+    <div class="dialog-body" id="item-dialog-body"></div>
+  </dialog>
+
+  <!-- Checkout Dialog -->
+  <dialog class="lts-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="dialog-head">
+      <h3 id="checkout-title" style="margin:0;">Pickup Order Checkout</h3>
+      <button type="button" class="btn btn--icon" data-close-dialog aria-label="Close checkout">✕</button>
+    </div>
+    <div class="dialog-body">
+      <form id="checkout-form" class="form-grid">
+        <div class="field">
+          <label for="checkout-name" class="field-label">Pickup Name</label>
+          <input type="text" id="checkout-name" class="input" required placeholder="Who is picking up?">
+        </div>
+        <div class="field">
+          <label for="checkout-time" class="field-label">Pickup Window</label>
+          <select id="checkout-time" class="select">
+            <option value="ASAP (15–20 mins)">ASAP (15–20 mins)</option>
+            <option value="In 30 minutes">In 30 minutes</option>
+            <option value="In 45 minutes">In 45 minutes</option>
+            <option value="In 1 hour">In 1 hour</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="checkout-note" class="field-label">Kitchen Notes (Optional)</label>
+          <textarea id="checkout-note" class="textarea" rows="2" placeholder="Extra lime, salsa on the side…"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Place Pickup Order</button>
+      </form>
+      <div id="checkout-result" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- Order History Dialog -->
+  <dialog class="lts-dialog" id="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-head">
+      <h3 id="history-title" style="margin:0;">Recent Pickup Orders</h3>
+      <button type="button" class="btn btn--icon" data-close-dialog aria-label="Close order history">✕</button>
+    </div>
+    <div class="dialog-body" id="history-list"></div>
+  </dialog>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/menu.js"></script>
+</body>
+</html>

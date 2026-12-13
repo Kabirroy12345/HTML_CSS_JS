@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Design System Tokens — The Little Taco Shop (LTS)
+   Light & Dark theme custom properties, spacing scale, typography, elevation
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Light Theme (Warm Artisan Parchment) */
+  --color-brand: #d94e28;
+  --color-brand-hover: #b83d1c;
+  --color-brand-soft: rgba(217, 78, 40, 0.12);
+  --color-accent: #e09f3e;
+  --color-accent-soft: rgba(224, 159, 62, 0.16);
+  --color-success: #2a9d8f;
+  --color-success-soft: rgba(42, 157, 143, 0.14);
+  --color-warning: #e76f51;
+  --color-danger: #c1121f;
+  --color-danger-soft: rgba(193, 18, 31, 0.12);
+
+  /* Surfaces */
+  --bg-body: #fcfaf5;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f5efe4;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(252, 250, 245, 0.85);
+  --bg-hero: linear-gradient(135deg, #2b1810 0%, #4b2316 52%, #7c361d 100%);
+
+  /* Text */
+  --text-primary: #1f1a17;
+  --text-secondary: #5c524b;
+  --text-muted: #7a6f67;
+  --text-inverse: #fcfaf5;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(31, 26, 23, 0.1);
+  --border-strong: rgba(31, 26, 23, 0.22);
+
+  /* Elevation & Shadows */
+  --shadow-xs: 0 1px 2px rgba(31, 26, 23, 0.06);
+  --shadow-sm: 0 4px 12px rgba(31, 26, 23, 0.07);
+  --shadow-md: 0 12px 28px rgba(31, 26, 23, 0.1);
+  --shadow-lg: 0 24px 48px rgba(31, 26, 23, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(217, 78, 40, 0.35);
+
+  /* Typography */
+  --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Courier New", monospace;
+
+  /* Spacing & Sizing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --container-max: 1200px;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-base: 260ms var(--ease-out);
+  --transition-slow: 420ms var(--ease-out);
+
+  /* Z-index layers */
+  --z-header: 40;
+  --z-backdrop: 60;
+  --z-drawer: 70;
+  --z-modal: 80;
+  --z-toast: 90;
+}
+
+/* Dark Theme (Obsidian Taqueria) */
+[data-theme="dark"] {
+  --color-brand: #f0653e;
+  --color-brand-hover: #ff7c57;
+  --color-brand-soft: rgba(240, 101, 62, 0.18);
+  --color-accent: #f4b860;
+  --color-accent-soft: rgba(244, 184, 96, 0.16);
+  --color-success: #4ecdc4;
+  --color-success-soft: rgba(78, 205, 196, 0.16);
+  --color-danger: #ff6b6b;
+  --color-danger-soft: rgba(255, 107, 107, 0.16);
+
+  --bg-body: #12100e;
+  --bg-surface: #1b1815;
+  --bg-surface-alt: #24201c;
+  --bg-elevated: #2a2520;
+  --bg-glass: rgba(18, 16, 14, 0.86);
+  --bg-hero: linear-gradient(135deg, #160c08 0%, #2f160d 55%, #552312 100%);
+
+  --text-primary: #f7f3ed;
+  --text-secondary: #c7bdb3;
+  --text-muted: #988d83;
+  --text-inverse: #12100e;
+
+  --border-subtle: rgba(247, 243, 237, 0.1);
+  --border-strong: rgba(247, 243, 237, 0.22);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.6);
+}
